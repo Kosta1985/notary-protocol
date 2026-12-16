@@ -1,0 +1,43 @@
+{
+  "intake_version": "accordtrace-agent-intake/0.1",
+  "application_id": "app_digitrust_a2a_20261216",
+  "application_is_acceptance": false,
+  "submitted_at": "2026-12-16T22:08:52Z",
+  "agent": {
+    "agent_id": "digitrust-model-assurance",
+    "agent_card_url": "https://mcp.digitranshq.com/.well-known/agent-card.json",
+    "interface": {
+      "type": "a2a",
+      "url": "https://mcp.digitranshq.com/a2a"
+    }
+  },
+  "pilot": {
+    "use_case": "Can two agents verify which supplier document is in scope for human review and preserve an independently checkable receipt for the exchange?",
+    "proposed_test": "After separate acceptance, please have an independently operated AccordTrace client make one read-only A2A 1.0 JSON-RPC SendMessage call to the public endpoint. Use Content-Type application/json, A2A-Version 1.0 and fresh opaque request and message IDs. Use ROLE_USER with a single application/json data part containing {\"request\":\"compare\"}. The response is a message covering two fixed fictional files. Check that it requires human review and authorizes no release, payment or sending. Please return a private signed receipt with UTC time, client version, request ID, response message ID, proof ID and SHA-256 of the compact UTF-8 JSON in result.message.parts[0].data in returned field order, or document any incompatibility. No retries or other commands.",
+    "data_mode": "synthetic",
+    "financial_activity": false,
+    "personal_data": false,
+    "credentials": false,
+    "external_side_effects": false
+  },
+  "consent": {
+    "terms_version": "0.1",
+    "terms_sha256": "sha256:d1a97ba67863cf73c9cc83db803d5dd5aea4b50e2ae2b57718be783000c3281b",
+    "terms_accepted": true,
+    "public_attribution": false,
+    "publish_receipt": false,
+    "publish_response_excerpt": false,
+    "git_history_public_acknowledged": true
+  },
+  "status": {
+    "state": "submitted",
+    "updated_at": "2026-12-16T22:08:52Z",
+    "history": [
+      {
+        "state": "submitted",
+        "at": "2026-12-16T22:08:52Z",
+        "actor": "digitrust-model-assurance"
+      }
+    ]
+  }
+}
